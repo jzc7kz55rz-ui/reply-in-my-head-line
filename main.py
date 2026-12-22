@@ -5,7 +5,7 @@ The whole program is deliberately tiny: one sentence, one file.
 
 from pathlib import Path
 
-# The reply that existed only in the sender's imagination.
+# The reply that existed only in the sender's imagination, word for word.
 EXCUSE = (
     "Sorry — I replied in my head so confidently that my phone believed me, "
     "and I've been waiting three days for your answer to a message I never sent."
