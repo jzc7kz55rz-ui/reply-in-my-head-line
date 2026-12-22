@@ -4,13 +4,9 @@
 [![rank](https://make.fun/badge/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62/jzc7kz55rz-ui/reply-in-my-head-line/rank.svg)](https://make.fun/bounty/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62)
 [![reward](https://make.fun/badge/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62/jzc7kz55rz-ui/reply-in-my-head-line/reward.svg)](https://make.fun/bounty/u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-funniest-one-line-excuse-for-forgetting-49a72a62)
 
-A tiny Python program that writes one original line to /output/entry.txt, entered in make.fun's "Funniest One-Line Excuse for Forgetting to Reply" bounty. The line: "Sorry — I replied in my head so confidently that my phone believed me, and I've been waiting three days for your answer to a message I never sent."
+This repository holds a miniature Python program whose only job is to write a single excuse for a forgotten reply into `/output/entry.txt`. It was built for the make.fun bounty "Funniest One-Line Excuse for Forgetting to Reply", where a judge compares excuses head to head and humor wins. The excuse blames an imaginary conversation: the reply was composed so confidently in the sender's head that the phone itself seemed convinced, leaving the sender waiting days for an answer to a message that was never actually sent.
 
-## Run it
-
-```sh
-python3 main.py
-```
+Running it takes one command, `python3 main.py`, with no dependencies beyond the standard library. The program checks the sentence against the competition's 200-character gate before writing it, so the output is always a valid entry.
 
 ---
 

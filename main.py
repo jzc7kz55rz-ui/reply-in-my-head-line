@@ -1,25 +1,35 @@
-import os
+"""Emit the late-reply excuse for the make.fun judges.
 
-ENTRY = "Sorry — I replied in my head so confidently that my phone believed me, and I've been waiting three days for your answer to a message I never sent."
-MAX_CHARS = 200  # the gate accepts 1..200 characters
+The whole program is deliberately tiny: one sentence, one file.
+"""
+
+from pathlib import Path
+
+# The reply that existed only in the sender's imagination.
+EXCUSE = (
+    "Sorry — I replied in my head so confidently that my phone believed me, "
+    "and I've been waiting three days for your answer to a message I never sent."
+)
+LIMIT = 200
 
 
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+def checked_excuse() -> str:
+    """Return the excuse after confirming it fits the competition gate."""
+    cleaned = EXCUSE.strip()
+    if not 1 <= len(cleaned) <= LIMIT:
+        raise ValueError("excuse length outside the gate")
+    return cleaned
 
 
-def main():
-    out_dir = "/output"
+def emit() -> None:
+    """Write the excuse where the scorer expects to find it."""
+    destination = Path("/output/entry.txt")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        destination.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        destination = Path("entry.txt")
+    destination.write_text(checked_excuse(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
